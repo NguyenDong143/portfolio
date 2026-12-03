@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Đồng — Data Engineer &amp; Financial AI Portfolio</title>
+  <meta name="description" content="Portfolio 3D Dark Luxury của Nguyễn Hoàng Đồng — Data Engineer, Data Analyst, ETL &amp; Financial Analytics, AI/NLP Researcher." />
+  <link rel="canonical" href="https://nguyendong143.ap.vn/" />
+
+  <!-- Favicon (Inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100E' stroke='%23C8792C' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4D9A0' font-family='system-ui,sans-serif' font-weight='800' font-size='34'%3E%C4%90%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nguyendong143.ap.vn/" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Nguyễn Hoàng Đồng — Data Engineer &amp; Financial AI Portfolio" />
+  <meta property="og:description" content="Data Engineer chuyên về nền tảng dữ liệu Ngân hàng, kiến trúc Lakehouse/ETL tự động hóa đối soát tài chính và AI/NLP trên thị trường chứng khoán." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nguyễn Hoàng Đồng — Data Engineer &amp; Financial AI Portfolio" />
+  <meta name="twitter:description" content="Banking Data Platforms, Lakehouse/ETL Financial Reconciliation &amp; Applied AI/NLP." />
+
+  <!-- Google Fonts: Be Vietnam Pro (Vietnamese UI) & JetBrains Mono (Metrics & Tech) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#11100E',
+            charcoal: '#171512',
+            bronze: '#221C16',
+            bronzeLine: '#5B4632',
+            amberGold: '#C8792C',
+            champagne: '#F4D9A0',
+            mutedTeal: '#4FB3A5',
+            warmText: '#F5EFE6',
+            sandGray: '#B8AFA3',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* =========================================================
+       WARM DARK LUXURY TECH PALETTE (EYE-FRIENDLY, ZERO PURPLE)
+       ========================================================= */
+    :root {
+      --bg-obsidian: #11100E;
+      --bg-charcoal: #171512;
+      --bg-bronze: #221C16;
+      --border-bronze: #5B4632;
+      --amber-gold: #C8792C;
+      --champagne: #F4D9A0;
+      --muted-teal: #4FB3A5;
+      --text-main: #F5EFE6;
+      --text-sub: #B8AFA3;
+      --glass-bg: rgba(23, 21, 18, 0.78);
+      --glass-border: rgba(244, 217, 160, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 18% 8%, #221C16 0%, #151310 46%, #11100E 100%);
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen 3D Canvas & Soft Golden Sparkle Overlay */
+    #bg-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Subtle Warm Cursor Spotlight */
+    #cursor-glow {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(200, 121, 44, 0.11) 0%, rgba(79, 179, 165, 0.05) 42%, transparent 70%);
+      transition: opacity 0.35s ease;
+    }
+
+    body.fx-lite #cursor-glow,
+    body.fx-lite #sparkle-canvas,
+    body.fx-lite .twinkle-dot {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .page-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* =========================================================
+       SATIN GLASSMORPHISM & WARM-GOLD SHEEN BORDERS
+       ========================================================= */
+    .luxury-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(244, 217, 160, 0.07);
+    }
+
+    .luxury-nav {
+      background: rgba(17, 16, 14, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(244, 217, 160, 0.14);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Animated Warm-Gold Conic Sheen Border */
+    @property --sheen-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .gold-sheen-wrap {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 1.25px;
+      background: conic-gradient(
+        from var(--sheen-angle),
+        rgba(91, 70, 50, 0.45),
+        rgba(200, 121, 44, 0.75),
+        rgba(244, 217, 160, 0.9),
+        rgba(79, 179, 165, 0.55),
+        rgba(91, 70, 50, 0.45)
+      );
+      animation: rotateSheen 8s linear infinite;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48), 0 0 26px rgba(200, 121, 44, 0.12);
+    }
+
+    @keyframes rotateSheen {
+      to { --sheen-angle: 360deg; }
+    }
+
+    body.fx-lite .gold-sheen-wrap {
+      animation: none;
+    }
+
+    .gold-sheen-inner {
+      background: linear-gradient(155deg, rgba(25, 22, 18, 0.96) 0%, rgba(17, 16, 14, 0.97) 100%);
+      border-radius: calc(1.5rem - 1.25px);
+      height: 100%;
+    }
+
+    /* =========================================================
+       3D TILT CARDS + SUBTLE WARM SATIN LIGHT REFLECTION
+       ========================================================= */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.2s ease-out, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .tilt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(244, 217, 160, 0.14) 0%,
+        rgba(200, 121, 44, 0.08) 34%,
+        rgba(79, 179, 165, 0.04) 58%,
+        transparent 76%
+      );
+      transition: opacity 0.28s ease;
+      z-index: 2;
+    }
+
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(244, 217, 160, 0.34);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 22px rgba(200, 121, 44, 0.12);
+    }
+
+    /* =========================================================
+       TYPOGRAPHY SHIMMER & BLINK-BLINK SPARKLES
+       ========================================================= */
+    .text-gradient-gold {
+      background: linear-gradient(95deg, #F4D9A0 0%, #C8792C 48%, #F4D9A0 80%, #4FB3A5 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 7s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      to { background-position: 200% center; }
+    }
+
+    .typing-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.12em;
+      background: var(--champagne);
+      box-shadow: 0 0 8px rgba(244, 217, 160, 0.65);
+      vertical-align: text-bottom;
+      margin-left: 4px;
+      animation: blinkCaret 0.9s step-end infinite;
+    }
+
+    @keyframes blinkCaret {
+      50% { opacity: 0; }
+    }
+
+    /* Soft Champagne & Teal Twinkling Dots */
+    .twinkle-dot {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #F4D9A0;
+      box-shadow: 0 0 10px rgba(244, 217, 160, 0.85), 0 0 18px rgba(200, 121, 44, 0.5);
+      animation: softTwinkle 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes softTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* =========================================================
+       HERO 3D ORBITAL RINGS & FLOATING GLASS BADGES
+       ========================================================= */
+    .holo-stage {
+      perspective: 1000px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orbit-ring-1 {
+      inset: -14px;
+      border: 1.5px dashed rgba(244, 217, 160, 0.42);
+      box-shadow: 0 0 16px rgba(200, 121, 44, 0.14);
+      animation: spinSlow 20s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      inset: -28px;
+      border: 1px solid rgba(91, 70, 50, 0.45);
+      border-top-color: #F4D9A0;
+      border-bottom-color: #4FB3A5;
+      animation: spinReverse 26s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .float-badge {
+      animation: floatGentle 4.8s ease-in-out infinite;
+    }
+    .float-d1 { animation-delay: 0.8s; }
+    .float-d2 { animation-delay: 1.6s; }
+    .float-d3 { animation-delay: 2.4s; }
+    .float-d4 { animation-delay: 3.2s; }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Subtle Animated Data Flow Beam */
+    .flow-beam {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-beam::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(244, 217, 160, 0.09), rgba(79, 179, 165, 0.09), transparent);
+      animation: sweepBeam 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sweepBeam {
+      0% { left: -60%; }
+      100% { left: 130%; }
+    }
+
+    /* Buttons */
+    .btn-gold-primary {
+      background: linear-gradient(135deg, #F4D9A0 0%, #C8792C 100%);
+      color: #11100E;
+      font-weight: 700;
+      box-shadow: 0 6px 22px rgba(200, 121, 44, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 28px rgba(200, 121, 44, 0.42);
+    }
+
+    .btn-gold-outline {
+      background: rgba(23, 21, 18, 0.72);
+      border: 1px solid rgba(244, 217, 160, 0.28);
+      color: #F5EFE6;
+      transition: all 0.22s ease;
+    }
+
+    .btn-gold-outline:hover {
+      background: rgba(200, 121, 44, 0.14);
+      border-color: #F4D9A0;
+      transform: translateY(-2px);
+    }
+
+    /* Tabs & Filter Pills */
+    .luxury-pill {
+      background: rgba(23, 21, 18, 0.8);
+      border: 1px solid rgba(91, 70, 50, 0.55);
+      color: #B8AFA3;
+      transition: all 0.22s ease;
+    }
+
+    .luxury-pill:hover {
+      border-color: rgba(244, 217, 160, 0.55);
+      color: #F5EFE6;
+    }
+
+    .luxury-pill.active {
+      background: linear-gradient(135deg, rgba(200, 121, 44, 0.26), rgba(79, 179, 165, 0.16));
+      border-color: #F4D9A0;
+      color: #F5EFE6;
+      box-shadow: 0 0 16px rgba(200, 121, 44, 0.2);
+    }
+
+    /* Warm Dark-Amber Image Overlay Filter */
+    .warm-img-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #221C16 0%, #191511 55%, #131B1A 100%);
+    }
+
+    .warm-img-frame img {
+      filter: sepia(0.24) brightness(0.78) contrast(1.06) saturate(0.88);
+      transition: transform 0.55s ease, filter 0.35s ease;
+    }
+
+    .tilt-card:hover .warm-img-frame img {
+      transform: scale(1.05);
+      filter: sepia(0.18) brightness(0.86) contrast(1.08) saturate(0.96);
+    }
+
+    .warm-img-overlay {
+      background: linear-gradient(180deg, rgba(17, 16, 14, 0.18) 0%, rgba(34, 28, 22, 0.48) 52%, rgba(23, 21, 18, 0.96) 100%);
+    }
+
+    /* Bar Chart Fill */
+    .chart-bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tab Fade */
+    .tab-panel {
+      animation: fadeSlide 0.32s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #11100E; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #C8792C, #5B4632);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-amberGold/30 selection:text-warmText">
+
+  <!-- Full-Screen 3D Three.js Background Canvas (with 2D Fallback) -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Golden Sparkle Trail Canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Warm Cursor Spotlight -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STICKY GLASSMORPHISM NAVBAR
+       ========================================================= -->
+  <header class="sticky top-0 z-50 luxury-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-champagne via-amberGold to-bronzeLine p-[1.5px] shadow-[0_0_14px_rgba(200,121,44,0.3)]">
+            <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center font-bold text-sm text-champagne">
+              Đ
+            </div>
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-sm sm:text-base tracking-tight text-warmText group-hover:text-champagne transition-colors">
+              Nguyễn Hoàng Đồng
+            </div>
+            <div class="font-mono text-[10px] text-sandGray tracking-widest uppercase">
+              DATA • LAKEHOUSE • AI
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-sandGray">
+          <a href="#hero" class="hover:text-champagne transition-colors" data-i18n="nav_home">Tổng quan</a>
+          <a href="#experience" class="hover:text-champagne transition-colors" data-i18n="nav_exp">Kinh nghiệm</a>
+          <a href="#projects" class="hover:text-champagne transition-colors" data-i18n="nav_projects">Dự án AI</a>
+          <a href="#skills" class="hover:text-champagne transition-colors" data-i18n="nav_skills">Kỹ năng</a>
+          <a href="#achievements" class="hover:text-champagne transition-colors" data-i18n="nav_awards">Thành tích</a>
+          <a href="#contact" class="hover:text-champagne transition-colors" data-i18n="nav_contact">Liên hệ</a>
+        </nav>
+
+        <!-- Right Controls: FX Toggle + VI/EN Switcher + Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button id="fx-toggle-btn" type="button" onclick="toggleFX()"
+            class="px-3 py-1.5 rounded-xl font-mono text-[11px] font-medium border border-bronzeLine bg-bronze/70 text-champagne hover:border-champagne/60 transition-all">
+            Hiệu ứng: Đầy đủ
+          </button>
+
+          <div class="inline-flex items-center rounded-xl bg-charcoal border border-bronzeLine/80 p-0.5 font-mono text-xs">
+            <button id="lang-vi" type="button" onclick="setLanguage('vi')" class="px-2.5 py-1 rounded-lg font-bold transition-all bg-champagne text-obsidian">VI</button>
+            <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg font-bold transition-all text-sandGray hover:text-warmText">EN</button>
+          </div>
+
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Menu"
+            class="lg:hidden p-2 rounded-xl border border-bronzeLine bg-charcoal text-champagne">
+            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-bronzeLine/50 bg-obsidian/95 backdrop-blur-xl">
+      <div class="px-4 py-3 space-y-1 text-sm font-medium">
+        <a href="#hero" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-warmText hover:bg-bronze/60 hover:text-champagne" data-i18n="nav_home">Tổng quan</a>
+        <a href="#experience" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-warmText hover:bg-bronze/60 hover:text-champagne" data-i18n="nav_exp">Kinh nghiệm</a>
+        <a href="#projects" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-warmText hover:bg-bronze/60 hover:text-champagne" data-i18n="nav_projects">Dự án AI</a>
+        <a href="#skills" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-warmText hover:bg-bronze/60 hover:text-champagne" data-i18n="nav_skills">Kỹ năng</a>
+        <a href="#achievements" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-warmText hover:bg-bronze/60 hover:text-champagne" data-i18n="nav_awards">Thành tích</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-warmText hover:bg-bronze/60 hover:text-champagne" data-i18n="nav_contact">Liên hệ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-layer">
+    <!-- =========================================================
+         HERO SECTION: LEFT INTRO + 4 METRICS | RIGHT 3D HOLOGRAPHIC CORE
+         ========================================================= -->
+    <section id="hero" class="pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+
+          <!-- Left Column: Greeting, Title, Bio, CTAs & 4 Glowing Metric Pills -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Live Status Indicator (Muted Teal) -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full luxury-glass border-mutedTeal/35 text-xs font-mono text-champagne">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mutedTeal opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-mutedTeal"></span>
+              </span>
+              <span data-i18n="hero_badge">SẴN SÀNG KẾT NỐI • DATA ENGINEER &amp; AI RESEARCHER</span>
+            </div>
+
+            <!-- Main Heading & Typing Role -->
+            <div>
+              <p class="font-mono text-xs sm:text-sm text-amberGold tracking-widest uppercase mb-2">
+                // DONG NGUYEN HOANG
+              </p>
+              <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.14] text-warmText">
+                Nguyễn Hoàng <span class="text-gradient-gold">Đồng</span>
+              </h1>
+              <div class="mt-3 min-h-[1.9rem] flex items-center font-mono text-sm sm:text-base text-mutedTeal">
+                <span class="text-amberGold mr-2">&gt;</span>
+                <span id="typing-text">Data Engineer • ABBANK</span>
+                <span class="typing-caret"></span>
+              </div>
+            </div>
+
+            <!-- Concise Bio -->
+            <p class="text-sandGray text-base leading-relaxed max-w-2xl" data-i18n="hero_summary">
+              Sinh viên tốt nghiệp Công nghệ Tài chính (FinTech) tại PTIT (07/2026) và Kỹ sư Dữ liệu chuyên về nền tảng dữ liệu ngân hàng, tự động hóa ETL/ELT, đối soát tài chính, kiến trúc Medallion &amp; Lakehouse, kết hợp nghiên cứu AI/NLP giám sát thị trường chứng khoán.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="btn-gold-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm">
+                <span data-i18n="cta_projects">Khám phá Dự án AI</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
+                </svg>
+              </a>
+              <a href="#contact" class="btn-gold-outline inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold">
+                <span data-i18n="cta_contact">Liên hệ ngay</span>
+              </a>
+              <a href="https://github.com/NguyenDong143" target="_blank" rel="noopener noreferrer"
+                class="btn-gold-outline inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-xs font-mono">
+                <svg class="w-4 h-4 text-champagne" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://ieeexplore.ieee.org/document/11551622" target="_blank" rel="noopener noreferrer"
+                class="btn-gold-outline inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-xs font-mono border-amberGold/50 text-champagne">
+                <span>★ IEEE DEFI 2025</span>
+              </a>
+            </div>
+
+            <!-- 4 Glowing Metric Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="luxury-glass tilt-card rounded-2xl p-3.5 border-bronzeLine/60 relative overflow-hidden">
+                <span class="twinkle-dot" style="top: 10px; right: 10px;"></span>
+                <div class="font-mono text-lg sm:text-xl font-bold text-champagne">400K+</div>
+                <div class="text-xs text-sandGray mt-0.5" data-i18n="m1_label">Hợp đồng</div>
+              </div>
+              <div class="luxury-glass tilt-card rounded-2xl p-3.5 border-bronzeLine/60 relative overflow-hidden">
+                <span class="twinkle-dot" style="top: 10px; right: 10px; background: #4FB3A5; animation-delay: 0.7s;"></span>
+                <div class="font-mono text-lg sm:text-xl font-bold text-mutedTeal">97.6%</div>
+                <div class="text-xs text-sandGray mt-0.5" data-i18n="m2_label">Khớp đối soát</div>
+              </div>
+              <div class="luxury-glass tilt-card rounded-2xl p-3.5 border-bronzeLine/60 relative overflow-hidden">
+                <span class="twinkle-dot" style="top: 10px; right: 10px; background: #4FB3A5; animation-delay: 1.3s;"></span>
+                <div class="font-mono text-lg sm:text-xl font-bold text-mutedTeal">1.27%</div>
+                <div class="text-xs text-sandGray mt-0.5" data-i18n="m3_label">FPR (MSAD)</div>
+              </div>
+              <div class="luxury-glass tilt-card rounded-2xl p-3.5 border-amberGold/40 relative overflow-hidden">
+                <span class="twinkle-dot" style="top: 10px; right: 10px; animation-delay: 1.9s;"></span>
+                <div class="font-mono text-base sm:text-lg font-bold text-champagne leading-tight">IEEE 2025</div>
+                <div class="text-xs text-sandGray mt-0.5" data-i18n="m4_label">Tác giả chính</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Holographic Core Showcase -->
+          <div class="lg:col-span-5 flex justify-center holo-stage py-4">
+            <div class="relative w-full max-w-[385px]">
+              <!-- Counter-rotating Delicate Golden 3D Orbital Rings -->
+              <div class="orbit-ring orbit-ring-1"></div>
+              <div class="orbit-ring orbit-ring-2"></div>
+
+              <!-- Soft Twinkling Champagne Sparkles -->
+              <span class="twinkle-dot" style="top: -8px; right: 26px;"></span>
+              <span class="twinkle-dot" style="bottom: 20px; left: -12px; background: #4FB3A5; animation-delay: 1s;"></span>
+              <span class="twinkle-dot" style="top: 46%; right: -16px; animation-delay: 1.7s;"></span>
+
+              <!-- 5 Floating Glass Tech Badges -->
+              <div class="float-badge absolute -top-5 -left-3 z-20 px-3 py-1.5 rounded-xl luxury-glass border-champagne/40 font-mono text-xs font-semibold text-champagne shadow-lg">
+                Python 3.12
+              </div>
+              <div class="float-badge float-d1 absolute top-11 -right-5 z-20 px-3 py-1.5 rounded-xl luxury-glass border-amberGold/45 font-mono text-xs font-semibold text-warmText shadow-lg">
+                Apache Iceberg
+              </div>
+              <div class="float-badge float-d2 absolute bottom-28 -left-5 z-20 px-3 py-1.5 rounded-xl luxury-glass border-mutedTeal/45 font-mono text-xs font-semibold text-mutedTeal shadow-lg">
+                PyTorch • PhoBERT
+              </div>
+              <div class="float-badge float-d3 absolute bottom-10 -right-4 z-20 px-3 py-1.5 rounded-xl luxury-glass border-champagne/40 font-mono text-xs font-semibold text-champagne shadow-lg">
+                Trino 476
+              </div>
+              <div class="float-badge float-d4 absolute -bottom-4 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-xl luxury-glass border-mutedTeal/40 font-mono text-xs font-semibold text-warmText shadow-lg">
+                Docker Compose
+              </div>
+
+              <!-- Warm-Gold Conic Sheen Frame -->
+              <div class="gold-sheen-wrap tilt-card">
+                <div class="gold-sheen-inner p-4">
+                  <div class="warm-img-frame rounded-2xl h-64 sm:h-72 relative">
+                    <img
+                      src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=900&q=80"
+                      alt="3D Warm Data & AI Core"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover"
+                    />
+                    <div class="absolute inset-0 warm-img-overlay"></div>
+                    <div class="absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-[10px]">
+                      <span class="px-2 py-0.5 rounded bg-obsidian/70 border border-champagne/35 text-champagne">DATA CORE • FINTECH</span>
+                      <span class="text-mutedTeal">● HANOI, VN</span>
+                    </div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                      <div class="font-mono text-[11px] text-champagne uppercase tracking-widest">ABBANK • PTIT FinTech</div>
+                      <div class="text-sm font-bold text-warmText mt-0.5">Banking Lakehouse &amp; Financial AI</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-3.5 grid grid-cols-3 gap-2 text-center font-mono">
+                    <div class="rounded-xl bg-bronze/55 border border-bronzeLine/40 py-2">
+                      <div class="text-xs font-bold text-champagne">ETL/ELT</div>
+                      <div class="text-[10px] text-sandGray">Medallion</div>
+                    </div>
+                    <div class="rounded-xl bg-bronze/55 border border-bronzeLine/40 py-2">
+                      <div class="text-xs font-bold text-mutedTeal">AI / NLP</div>
+                      <div class="text-[10px] text-sandGray">Surveillance</div>
+                    </div>
+                    <div class="rounded-xl bg-bronze/55 border border-bronzeLine/40 py-2">
+                      <div class="text-xs font-bold text-champagne">SQL</div>
+                      <div class="text-[10px] text-sandGray">&lt;100ms</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: KINH NGHIỆM LÀM VIỆC (EXPERIENCE)
+         ========================================================= -->
+    <section id="experience" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-amberGold font-semibold" data-i18n="exp_kicker">01 // KINH NGHIỆM LÀM VIỆC</div>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-warmText tracking-tight" data-i18n="exp_title">
+            Kiến trúc Dữ liệu Ngân hàng &amp; Tự động hóa
+          </h2>
+        </div>
+
+        <!-- FEATURED CARD: ABBANK (3 INTERACTIVE TABS + ARCHITECTURE DIAGRAMS) -->
+        <div class="gold-sheen-wrap mb-8 reveal">
+          <div class="gold-sheen-inner overflow-hidden">
+            <!-- Warm-Tinted Banking Infrastructure Banner -->
+            <div class="warm-img-frame h-44 sm:h-52 relative">
+              <img
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=80"
+                alt="Banking Data Infrastructure"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171512] via-[#171512]/72 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-amberGold/15 via-transparent to-mutedTeal/12"></div>
+
+              <div class="absolute bottom-4 left-5 right-5 flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/80 border border-mutedTeal/45 font-mono text-[11px] text-mutedTeal mb-2">
+                    <span class="w-2 h-2 rounded-full bg-mutedTeal animate-pulse"></span>
+                    <span data-i18n="abbank_badge">VỊ TRÍ HIỆN TẠI • 2026 – NAY</span>
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-warmText">
+                    Data Engineer <span class="text-champagne">@ ABBANK</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-sandGray mt-0.5">Banking Data Engineering &amp; Financial Reconciliation</p>
+                </div>
+                <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/75 border border-champagne/35 text-champagne">Apache Iceberg</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/75 border border-mutedTeal/40 text-mutedTeal">Trino 476</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/75 border border-amberGold/40 text-warmText">SQL Server</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 3 Tabs Body -->
+            <div class="p-5 sm:p-8">
+              <div class="flex flex-wrap gap-2.5 mb-6" role="tablist">
+                <button type="button" id="ab-tab-0" onclick="selectAbbankTab(0)" class="luxury-pill active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                  <span data-i18n="ab_t0">01. Enterprise Lakehouse</span>
+                </button>
+                <button type="button" id="ab-tab-1" onclick="selectAbbankTab(1)" class="luxury-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                  <span data-i18n="ab_t1">02. Đối soát 3 bên (Tripartite)</span>
+                </button>
+                <button type="button" id="ab-tab-2" onclick="selectAbbankTab(2)" class="luxury-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                  <span data-i18n="ab_t2">03. Financial DWH (ABBA)</span>
+                </button>
+              </div>
+
+              <!-- TAB 0: Enterprise Lakehouse & Financial Reconciliation -->
+              <div id="ab-panel-0" class="tab-panel space-y-6">
+                <div class="flow-beam rounded-2xl bg-obsidian/80 border border-bronzeLine/55 p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 font-mono text-[11px]">
+                    <span class="text-champagne font-semibold uppercase tracking-wider" data-i18n="arch_label">Sơ đồ Luồng Kiến trúc Lakehouse</span>
+                    <span class="text-mutedTeal">Bronze → Silver → Gold → FastAPI</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="rounded-xl bg-charcoal border border-bronzeLine/45 p-3.5">
+                      <div class="font-mono text-[10px] text-amberGold">01 • SOURCE</div>
+                      <div class="font-bold text-sm text-warmText mt-1">Core Banking &amp; SPV</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab0_n1">Hợp đồng &amp; sao kê ngân hàng</div>
+                    </div>
+                    <div class="rounded-xl bg-charcoal border border-bronzeLine/55 p-3.5">
+                      <div class="font-mono text-[10px] text-champagne">02 • BRONZE</div>
+                      <div class="font-bold text-sm text-warmText mt-1">MinIO S3 / Parquet</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab0_n2">Lưu trữ S3 chuẩn hóa Parquet</div>
+                    </div>
+                    <div class="rounded-xl bg-charcoal border border-mutedTeal/40 p-3.5">
+                      <div class="font-mono text-[10px] text-mutedTeal">03 • SILVER</div>
+                      <div class="font-bold text-sm text-warmText mt-1">Iceberg REST &amp; Trino 476</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab0_n3">Đối soát 2 chiều • Actual/365 • 5% PIT</div>
+                    </div>
+                    <div class="rounded-xl bg-gradient-to-br from-bronze to-charcoal border border-champagne/45 p-3.5">
+                      <div class="font-mono text-[10px] text-champagne">04 • GOLD &amp; SERVING</div>
+                      <div class="font-bold text-sm text-warmText mt-1">ALM Marts &amp; FastAPI</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab0_n4">Báo cáo 10-sheet • 6 Docker • 24 Pytest</div>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-2.5 text-sm sm:text-[15px] text-sandGray">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2.5 w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+                    <span data-i18n="ab0_b1">Thiết kế kiến trúc <strong class="text-warmText">Bronze–Silver–Gold Lakehouse</strong> với <strong class="text-warmText">Apache Iceberg REST Catalog</strong>, <strong class="text-warmText">MinIO S3/Parquet</strong> và <strong class="text-warmText">Trino 476</strong>; xây dựng đối soát 2 chiều giữa hợp đồng Core Banking và sao kê SPV, tính lãi dự thu <strong class="text-warmText">Actual/365</strong> và thuế TNCN <strong class="text-warmText">5% PIT</strong>.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2.5 w-2 h-2 rounded-full bg-mutedTeal shrink-0"></span>
+                    <span data-i18n="ab0_b2">Phát triển Gold Marts phục vụ phân tích thanh khoản ALM &amp; chi nhánh, lớp phục vụ <strong class="text-warmText">FastAPI</strong>, tự động tạo báo cáo kiểm toán <strong class="text-warmText">10 sheet</strong> và triển khai trọn bộ trên <strong class="text-warmText">6 Docker Compose services</strong> kèm <strong class="text-warmText">24 Pytest cases</strong>.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- TAB 1: Tripartite Reconciliation Pipeline -->
+              <div id="ab-panel-1" class="tab-panel hidden space-y-6">
+                <div class="flow-beam rounded-2xl bg-obsidian/80 border border-bronzeLine/55 p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 font-mono text-[11px]">
+                    <span class="text-champagne font-semibold uppercase tracking-wider" data-i18n="tri_label">Pipeline Đối soát 3 bên (Tripartite ETL)</span>
+                    <span class="text-mutedTeal">97.6% Golden Match • &lt;32s</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="rounded-xl bg-charcoal border border-bronzeLine/45 p-3.5">
+                      <div class="font-mono text-[10px] text-amberGold">INPUT • 155K+ RECORDS</div>
+                      <div class="font-bold text-sm text-warmText mt-1" data-i18n="ab1_n1">CCTG + Sao kê + Hóa đơn ĐT</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab1_n1s">Dữ liệu tài chính đa nguồn</div>
+                    </div>
+                    <div class="rounded-xl bg-charcoal border border-mutedTeal/40 p-3.5">
+                      <div class="font-mono text-[10px] text-mutedTeal">ENGINE • T+0 – T+4</div>
+                      <div class="font-bold text-sm text-warmText mt-1">Python ETL &amp; FT Parsing</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab1_n2s">Xử lý làm tròn 264+ HĐ &amp; gộp chứng chỉ</div>
+                    </div>
+                    <div class="rounded-xl bg-gradient-to-br from-bronze to-charcoal border border-champagne/45 p-3.5">
+                      <div class="font-mono text-[10px] text-champagne">OUTPUT • &lt;32 SECONDS</div>
+                      <div class="font-bold text-sm text-warmText mt-1" data-i18n="ab1_n3">5-Sheet Audit Workbooks</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab1_n3s">+4.700 hóa đơn &amp; +4.000 mã FT</div>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-2.5 text-sm sm:text-[15px] text-sandGray">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2.5 w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+                    <span data-i18n="ab1_b1">Xây dựng Python ETL đối soát hơn <strong class="text-warmText">155.000 bản ghi</strong> giữa hợp đồng CCTG, sao kê ngân hàng và hóa đơn điện tử với khung khớp <strong class="text-warmText">T+0–T+4</strong>, đạt tỷ lệ khớp chuẩn <strong class="text-mutedTeal">97.6%</strong>.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2.5 w-2 h-2 rounded-full bg-mutedTeal shrink-0"></span>
+                    <span data-i18n="ab1_b2">Loại bỏ hoàn toàn sai lệch làm tròn trên <strong class="text-warmText">264+ hợp đồng</strong>, làm giàu <strong class="text-warmText">4.700+ số hóa đơn</strong> và <strong class="text-warmText">4.000+ mã tham chiếu FT</strong>; xuất trọn bộ workbook kiểm toán <strong class="text-warmText">5 sheet</strong> dưới <strong class="text-warmText">32 giây</strong>.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- TAB 2: Financial DWH & Settlement Platform (ABBA) -->
+              <div id="ab-panel-2" class="tab-panel hidden space-y-6">
+                <div class="flow-beam rounded-2xl bg-obsidian/80 border border-bronzeLine/55 p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 font-mono text-[11px]">
+                    <span class="text-champagne font-semibold uppercase tracking-wider" data-i18n="dwh_label">Financial Data Warehouse (ABBA Asset Management)</span>
+                    <span class="text-mutedTeal">&lt;100ms Latency • &gt;50% Faster</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="rounded-xl bg-charcoal border border-bronzeLine/45 p-3.5">
+                      <div class="font-mono text-[10px] text-amberGold">VOLUME • 40T+ VND</div>
+                      <div class="font-bold text-sm text-warmText mt-1" data-i18n="ab2_n1">400K+ Hợp đồng CCTG</div>
+                      <div class="text-xs text-sandGray mt-0.5">Medallion Pipelines</div>
+                    </div>
+                    <div class="rounded-xl bg-charcoal border border-mutedTeal/40 p-3.5">
+                      <div class="font-mono text-[10px] text-mutedTeal">MODELING • KIMBALL</div>
+                      <div class="font-bold text-sm text-warmText mt-1">3.5M+ Row Gold Facts</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab2_n2s">Khóa kỳ kế toán &amp; Audit Logging</div>
+                    </div>
+                    <div class="rounded-xl bg-gradient-to-br from-bronze to-charcoal border border-champagne/45 p-3.5">
+                      <div class="font-mono text-[10px] text-champagne">PERFORMANCE &amp; POC</div>
+                      <div class="font-bold text-sm text-warmText mt-1">SQL Tuning &amp; Delta Lake</div>
+                      <div class="text-xs text-sandGray mt-0.5" data-i18n="ab2_n3s">Truy vấn &lt;100ms • PoC MinIO/Delta</div>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-2.5 text-sm sm:text-[15px] text-sandGray">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2.5 w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+                    <span data-i18n="ab2_b1">Vận hành Medallion pipeline cho <strong class="text-warmText">400K+ hợp đồng CCTG</strong> trị giá <strong class="text-champagne">&gt;40 nghìn tỷ VND</strong>; thiết kế mô hình chiều Kimball với bảng Gold Fact vượt <strong class="text-warmText">3.5 triệu dòng</strong>.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2.5 w-2 h-2 rounded-full bg-mutedTeal shrink-0"></span>
+                    <span data-i18n="ab2_b2">Tối ưu SQL Server stored procedures &amp; indexes giảm độ trễ xuống <strong class="text-mutedTeal">&lt;100ms</strong> và rút ngắn <strong class="text-mutedTeal">&gt;50% thời gian chạy</strong>; triển khai khóa kỳ kế toán, audit log và PoC hiện đại hóa lên <strong class="text-warmText">MinIO/Delta Lake</strong>.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-COLUMN RESPONSIVE GRID: KTS LAB, AFG & BICA, 3T JSC -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1: KTS Lab, PTIT -->
+          <article class="luxury-glass tilt-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+            <div>
+              <div class="warm-img-frame h-40 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+                  alt="Digital Research Lab"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 warm-img-overlay"></div>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian/80 border border-mutedTeal/45 font-mono text-[10px] text-mutedTeal" data-i18n="kts_date">08/2025 – Nay</span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-warmText leading-snug">Research Assistant – Data Engineering</h3>
+                <p class="font-mono text-xs text-champagne mt-1">KTS Lab, PTIT</p>
+                <p class="mt-3 text-sm text-sandGray leading-relaxed" data-i18n="kts_desc">
+                  Đóng góp Báo cáo Kinh tế số Việt Nam, xây dựng hệ thống đo lường chuyển đổi số &amp; tác động lên GDP/GRDP; thực nghiệm Financial NLP, dự báo chuỗi thời gian và giám sát thị trường bằng AI.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-bronzeLine/35 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/70 border border-bronzeLine/50 text-champagne">GDP/GRDP Tools</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/70 border border-mutedTeal/35 text-mutedTeal">Financial NLP</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/70 border border-bronzeLine/50 text-warmText">Time-Series AI</span>
+            </div>
+          </article>
+
+          <!-- Card 2: AFG Fulfillment & BICA Holdings -->
+          <article class="luxury-glass tilt-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+            <div>
+              <div class="warm-img-frame h-40 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+                  alt="Data Automation Dashboard"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 warm-img-overlay"></div>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian/80 border border-champagne/40 font-mono text-[10px] text-champagne">10/2025 – 03/2026</span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-warmText leading-snug">Business Data Analyst</h3>
+                <p class="font-mono text-xs text-champagne mt-1">AFG Fulfillment &amp; BICA Holdings</p>
+                <p class="mt-3 text-sm text-sandGray leading-relaxed" data-i18n="afg_desc">
+                  Tự động hóa ETL kết nối 8+ nguồn qua API, webhook &amp; Lark Base; tiết kiệm &gt;20 giờ/tuần, tăng ~30% độ chính xác báo cáo trên 3 đơn vị kinh doanh và gỡ 5 điểm nghẽn luồng dữ liệu.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-bronzeLine/35 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal" data-i18n="afg_p1">-70% nhập liệu</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/70 border border-champagne/35 text-champagne" data-i18n="afg_p2">15% → &lt;2% lỗi</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/70 border border-bronzeLine/50 text-warmText" data-i18n="afg_p3">6h → &lt;1h báo cáo</span>
+            </div>
+          </article>
+
+          <!-- Card 3: 3T Information Technology JSC -->
+          <article class="luxury-glass tilt-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+            <div>
+              <div class="warm-img-frame h-40 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=900&q=80"
+                  alt="Credit Scoring Analytics"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 warm-img-overlay"></div>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian/80 border border-amberGold/45 font-mono text-[10px] text-champagne">09/2025 – 01/2026</span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-warmText leading-snug">Data Analyst Intern – Credit Scoring</h3>
+                <p class="font-mono text-xs text-champagne mt-1">3T Information Technology JSC</p>
+                <p class="mt-3 text-sm text-sandGray leading-relaxed" data-i18n="t3_desc">
+                  Xử lý hơn 800.000 bản ghi viễn thông cho mô hình chấm điểm tín dụng; áp dụng Greedy Binning, Weight of Evidence (WoE) và Information Value (IV) theo chuẩn quản trị rủi ro tài chính.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-bronzeLine/35 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/70 border border-champagne/35 text-champagne" data-i18n="t3_p1">-40% số biến</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal" data-i18n="t3_p2">&gt;95% tín hiệu</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/70 border border-amberGold/45 text-champagne" data-i18n="t3_p3">+8 điểm Gini</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: DỰ ÁN NỔI BẬT (VN-FGI GAUGE & MSAD WAVEFORM)
+         ========================================================= -->
+    <section id="projects" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-mutedTeal font-semibold" data-i18n="proj_kicker">02 // DỰ ÁN AI &amp; DỮ LIỆU NỔI BẬT</div>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-warmText tracking-tight" data-i18n="proj_title">
+            Hệ thống AI Tài chính &amp; Giám sát Thị trường
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+          <!-- PROJECT 1: VN-FGI + ANIMATED FEAR & GREED HUD GAUGE -->
+          <article class="luxury-glass tilt-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+            <div>
+              <div class="warm-img-frame h-48 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80"
+                  alt="VN-FGI Financial Market Sentiment"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 warm-img-overlay"></div>
+                <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between font-mono text-[11px]">
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-champagne/40 text-champagne" data-i18n="vn_date">02/2026 – Nay</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-mutedTeal/45 text-mutedTeal">56.73% 5-Day Acc</span>
+                </div>
+                <div class="absolute bottom-3.5 left-4 right-4">
+                  <h3 class="text-xl sm:text-2xl font-bold text-warmText">VN-FGI</h3>
+                  <p class="text-xs sm:text-sm text-champagne" data-i18n="vn_sub">Hệ thống Đo lường Tâm lý &amp; Dự báo Thị trường</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-5">
+                <!-- Live Animated Fear & Greed HUD Gauge (Warm Amber -> Champagne -> Muted Teal) -->
+                <div class="rounded-2xl bg-obsidian/85 border border-bronzeLine/55 p-4 flex flex-col sm:flex-row items-center gap-4">
+                  <div class="relative w-36 h-24 shrink-0 flex items-center justify-center">
+                    <svg viewBox="0 0 160 100" class="w-full h-full overflow-visible">
+                      <defs>
+                        <linearGradient id="fgiWarmGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#C8792C" />
+                          <stop offset="50%" stop-color="#F4D9A0" />
+                          <stop offset="100%" stop-color="#4FB3A5" />
+                        </linearGradient>
+                      </defs>
+                      <!-- Track Arc -->
+                      <path d="M 20 85 A 60 60 0 0 1 140 85" fill="none" stroke="rgba(244,217,160,0.12)" stroke-width="10" stroke-linecap="round" />
+                      <!-- Animated Value Arc -->
+                      <path id="fgi-arc" d="M 20 85 A 60 60 0 0 1 140 85" fill="none" stroke="url(#fgiWarmGrad)" stroke-width="10" stroke-linecap="round"
+                        stroke-dasharray="188.5" stroke-dashoffset="60" style="filter: drop-shadow(0 0 6px rgba(244,217,160,0.45)); transition: stroke-dashoffset 0.85s ease;" />
+                      <!-- Smoothly Animating Needle -->
+                      <g id="fgi-needle" style="transform-origin: 80px 85px; transform: rotate(22deg); transition: transform 0.85s ease;">
+                        <line x1="80" y1="85" x2="80" y2="34" stroke="#F5EFE6" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="80" cy="85" r="5" fill="#F4D9A0" />
+                      </g>
+                    </svg>
+                    <div class="absolute bottom-0 text-center">
+                      <span id="fgi-score" class="font-mono text-lg font-bold text-champagne">68</span>
+                      <span id="fgi-regime" class="block font-mono text-[9px] text-mutedTeal uppercase tracking-widest">GREED</span>
+                    </div>
+                  </div>
+
+                  <div class="flex-1 text-center sm:text-left">
+                    <div class="font-mono text-[11px] text-amberGold uppercase tracking-wider">LIVE HUD • VN FEAR &amp; GREED</div>
+                    <p class="mt-1 text-xs sm:text-sm text-sandGray leading-relaxed" data-i18n="vn_desc">
+                      Kết hợp phân tích cảm xúc tin tức tài chính tiếng Việt (<strong class="text-warmText">PhoBERT</strong> + từ điển chuyên ngành), động lượng kỹ thuật &amp; dòng tiền khối ngoại qua mô hình <strong class="text-warmText">Gaussian HMM</strong> thích ứng, đạt độ chính xác định hướng 5 ngày <strong class="text-mutedTeal">56.73%</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 4-Step Medallion Flow -->
+                <div class="flow-beam rounded-xl bg-obsidian/75 border border-bronzeLine/50 p-3">
+                  <div class="grid grid-cols-4 gap-2 text-center font-mono">
+                    <div class="rounded-lg bg-charcoal border border-bronzeLine/40 py-2 px-1">
+                      <div class="text-[10px] text-amberGold">01</div>
+                      <div class="text-xs font-bold text-warmText">Raw</div>
+                    </div>
+                    <div class="rounded-lg bg-charcoal border border-bronzeLine/40 py-2 px-1">
+                      <div class="text-[10px] text-amberGold">02</div>
+                      <div class="text-xs font-bold text-warmText">Clean</div>
+                    </div>
+                    <div class="rounded-lg bg-charcoal border border-champagne/35 py-2 px-1">
+                      <div class="text-[10px] text-champagne">03</div>
+                      <div class="text-xs font-bold text-warmText">Feature</div>
+                    </div>
+                    <div class="rounded-lg bg-mutedTeal/12 border border-mutedTeal/45 py-2 px-1">
+                      <div class="text-[10px] text-mutedTeal">04</div>
+                      <div class="text-xs font-bold text-mutedTeal">Model</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-3 border-t border-bronzeLine/35 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-bronzeLine/45 text-champagne">Python 3.12</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-bronzeLine/45 text-warmText">PyTorch</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-mutedTeal/35 text-mutedTeal">PhoBERT</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-bronzeLine/45 text-warmText">XGBoost</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-bronzeLine/45 text-warmText">LSTM/BiLSTM</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-amberGold/40 text-champagne">Gaussian HMM</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/50 border border-bronzeLine/35 text-sandGray">Docker • uv • ruff • mypy • pytest</span>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: MSAD + REAL-TIME ANOMALY WAVEFORM + FPR BAR CHART -->
+          <article class="luxury-glass tilt-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+            <div>
+              <div class="warm-img-frame h-48 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80"
+                  alt="MSAD Unsupervised Market Surveillance"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 warm-img-overlay"></div>
+                <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between font-mono text-[11px]">
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-champagne/40 text-champagne">01/2025 – 11/2025</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-mutedTeal/45 text-mutedTeal">HOSE • HNX • UPCOM</span>
+                </div>
+                <div class="absolute bottom-3.5 left-4 right-4">
+                  <h3 class="text-xl sm:text-2xl font-bold text-warmText">MSAD</h3>
+                  <p class="text-xs sm:text-sm text-champagne" data-i18n="msad_sub">Hệ thống Cảnh báo Sớm Thao túng Chứng khoán Không giám sát</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-5">
+                <!-- Real-Time Animated Canvas Anomaly Waveform (Warm Gold Signal + Amber Spike Markers) -->
+                <div class="rounded-2xl bg-obsidian/85 border border-bronzeLine/55 p-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] mb-2">
+                    <span class="text-champagne uppercase tracking-wider">ANOMALY WAVEFORM • TADGAN + LSTM-VAE</span>
+                    <span class="text-mutedTeal">HIT RATE: 66.7% • LEAD: 19.0d</span>
+                  </div>
+                  <div class="w-full h-24 relative">
+                    <canvas id="msad-wave-canvas" class="w-full h-full block rounded-lg"></canvas>
+                  </div>
+                </div>
+
+                <!-- Horizontal Bar Chart Comparing FPR -->
+                <div class="rounded-2xl bg-obsidian/80 border border-bronzeLine/50 p-4" id="msad-fpr-box">
+                  <div class="flex items-center justify-between font-mono text-[11px] mb-3">
+                    <span class="text-champagne font-semibold uppercase" data-i18n="fpr_title">Tỷ lệ Báo động giả (FPR)</span>
+                    <span class="text-mutedTeal" data-i18n="fpr_hint">Thấp hơn = Tốt hơn</span>
+                  </div>
+                  <div class="space-y-2.5 font-mono text-xs">
+                    <!-- MSAD 1.27% (Highlighted in Muted Teal) -->
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-warmText font-bold">MSAD Ensemble ★</span>
+                        <span class="text-mutedTeal font-bold">1.27%</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-bronze overflow-hidden">
+                        <div class="chart-bar-fill h-full rounded-full bg-mutedTeal shadow-[0_0_10px_rgba(79,179,165,0.55)]" data-width="8%" style="width: 0%;"></div>
+                      </div>
+                    </div>
+                    <!-- OC-SVM 8.5% -->
+                    <div>
+                      <div class="flex justify-between mb-1 text-sandGray">
+                        <span>OC-SVM</span>
+                        <span>8.5%</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-bronze overflow-hidden">
+                        <div class="chart-bar-fill h-full rounded-full bg-champagne/45" data-width="46%" style="width: 0%;"></div>
+                      </div>
+                    </div>
+                    <!-- LOF 14.2% -->
+                    <div>
+                      <div class="flex justify-between mb-1 text-sandGray">
+                        <span>LOF</span>
+                        <span>14.2%</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-bronze overflow-hidden">
+                        <div class="chart-bar-fill h-full rounded-full bg-amberGold/55" data-width="77%" style="width: 0%;"></div>
+                      </div>
+                    </div>
+                    <!-- Z-Score 18.5% -->
+                    <div>
+                      <div class="flex justify-between mb-1 text-sandGray">
+                        <span>Z-Score</span>
+                        <span>18.5%</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-bronze overflow-hidden">
+                        <div class="chart-bar-fill h-full rounded-full bg-amberGold/80" data-width="100%" style="width: 0%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="mt-3 text-[11px] text-sandGray font-mono" data-i18n="msad_extra">
+                    Purge gap 59 ngày • Anti-Collapse Health Gate • CI Pytest
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-3 border-t border-bronzeLine/35 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-bronzeLine/45 text-champagne">PyTorch</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-bronzeLine/45 text-warmText">Isolation Forest</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-mutedTeal/35 text-mutedTeal">LSTM-VAE</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/65 border border-amberGold/40 text-champagne">TadGAN (WGAN-GP)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-bronze/50 border border-bronzeLine/35 text-sandGray">Docker • uv • Pytest</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: MA TRẬN KỸ NĂNG (FILTERABLE SKILLS MATRIX)
+         ========================================================= -->
+    <section id="skills" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 reveal">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-amberGold font-semibold" data-i18n="sk_kicker">03 // MA TRẬN KỸ NĂNG</div>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-warmText tracking-tight" data-i18n="sk_title">
+            Hệ sinh thái Công nghệ Dữ liệu &amp; AI
+          </h2>
+        </div>
+
+        <!-- Filter Buttons (Exact 6 Categories) -->
+        <div class="flex flex-wrap gap-2 mb-8 reveal" id="skill-filters">
+          <button type="button" onclick="filterSkills('all')" data-filter="all" class="luxury-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-i18n="f_all">Tất cả</button>
+          <button type="button" onclick="filterSkills('de')" data-filter="de" class="luxury-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">Data Engineering</button>
+          <button type="button" onclick="filterSkills('platform')" data-filter="platform" class="luxury-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">Data Platforms</button>
+          <button type="button" onclick="filterSkills('cloud')" data-filter="cloud" class="luxury-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">Cloud &amp; DevOps</button>
+          <button type="button" onclick="filterSkills('ml')" data-filter="ml" class="luxury-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">Analytics &amp; AI</button>
+          <button type="button" onclick="filterSkills('api')" data-filter="api" class="luxury-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">API &amp; Quality</button>
+        </div>
+
+        <!-- Skill Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="skills-grid">
+          <!-- Data Engineering + Core Languages -->
+          <div class="skill-card luxury-glass tilt-card rounded-2xl p-6 border-bronzeLine/55" data-cat="de">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-champagne uppercase tracking-wider">Data Engineering &amp; Languages</h3>
+              <span class="font-mono text-xs text-sandGray">08</span>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-amberGold/18 border border-champagne/40 text-champagne font-semibold">Python</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amberGold/18 border border-champagne/40 text-champagne font-semibold">SQL</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amberGold/18 border border-champagne/40 text-champagne font-semibold">Java</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">ETL/ELT</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Apache Airflow</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Batch Processing</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Data Pipelines</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Medallion Architecture</span>
+            </div>
+          </div>
+
+          <!-- Data Platforms -->
+          <div class="skill-card luxury-glass tilt-card rounded-2xl p-6 border-bronzeLine/55" data-cat="platform">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-champagne uppercase tracking-wider">Data Platforms &amp; Storage</h3>
+              <span class="font-mono text-xs text-sandGray">09</span>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">SQL Server</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">PostgreSQL</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">MySQL</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal">Apache Iceberg</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal">Delta Lake</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal">Trino</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">MinIO (S3)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Parquet</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Redis</span>
+            </div>
+          </div>
+
+          <!-- Cloud & DevOps -->
+          <div class="skill-card luxury-glass tilt-card rounded-2xl p-6 border-bronzeLine/55" data-cat="cloud">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-champagne uppercase tracking-wider">Cloud &amp; DevOps</h3>
+              <span class="font-mono text-xs text-sandGray">05</span>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">AWS</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">GCP</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-champagne/35 text-champagne">Docker</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-champagne/35 text-champagne">Docker Compose</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Git</span>
+            </div>
+          </div>
+
+          <!-- Analytics & AI -->
+          <div class="skill-card luxury-glass tilt-card rounded-2xl p-6 border-bronzeLine/55" data-cat="ml">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-mutedTeal uppercase tracking-wider">Analytics &amp; AI / ML</h3>
+              <span class="font-mono text-xs text-sandGray">07</span>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Pandas</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Polars</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Scikit-learn</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal">PyTorch</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal">PhoBERT</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Power BI</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Streamlit</span>
+            </div>
+          </div>
+
+          <!-- API & Quality -->
+          <div class="skill-card luxury-glass tilt-card rounded-2xl p-6 border-bronzeLine/55" data-cat="api">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-champagne uppercase tracking-wider">API &amp; Data Quality</h3>
+              <span class="font-mono text-xs text-sandGray">04</span>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-champagne/35 text-champagne">FastAPI</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">REST APIs</span>
+              <span class="px-3 py-1.5 rounded-xl bg-bronze/80 border border-bronzeLine/55 text-warmText">Pydantic</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mutedTeal/12 border border-mutedTeal/40 text-mutedTeal">Pytest</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: HỌC VẤN, NGHIÊN CỨU & THÀNH TÍCH
+         ========================================================= -->
+    <section id="achievements" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-champagne font-semibold" data-i18n="aw_kicker">04 // HỌC VẤN, NGHIÊN CỨU &amp; THÀNH TÍCH</div>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-warmText tracking-tight" data-i18n="aw_title">
+            Công bố Quốc tế IEEE &amp; Nền tảng FinTech
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Featured Warm-Gold Sheen Card: IEEE DEFI 2025 -->
+          <div class="lg:col-span-7 gold-sheen-wrap tilt-card reveal">
+            <div class="gold-sheen-inner p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+              <span class="twinkle-dot" style="top: 18px; right: 24px;"></span>
+              <span class="twinkle-dot" style="bottom: 24px; right: 48px; background: #4FB3A5; animation-delay: 1.1s;"></span>
+
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span class="px-3.5 py-1 rounded-full bg-amberGold/18 border border-champagne/45 font-mono text-xs font-bold text-champagne">
+                    ★ IEEE DEFI 2025 • FIRST AUTHOR &amp; PRESENTER
+                  </span>
+                  <span class="font-mono text-xs text-sandGray">11/2025</span>
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-bold text-warmText leading-snug" data-i18n="ieee_title">
+                  Nghiên cứu Phát hiện Thao túng Chứng khoán bằng LLM &amp; Chuỗi thời gian
+                </h3>
+
+                <p class="mt-3 text-sm sm:text-base text-sandGray leading-relaxed" data-i18n="ieee_desc">
+                  Bài báo khoa học được phản biện và xuất bản tại hội nghị quốc tế IEEE DEFI 2025, ứng dụng <strong class="text-warmText">PhoBERT</strong>, <strong class="text-warmText">LSTM</strong> và kiểm định nhân quả <strong class="text-warmText">Granger</strong> trong phân tích dữ liệu tài chính và phát hiện dấu hiệu thao túng cổ phiếu.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-bronzeLine/45 flex flex-wrap items-center justify-between gap-4">
+                <a href="https://ieeexplore.ieee.org/document/11551622" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm">
+                  <span data-i18n="ieee_btn">Đọc bài báo trên IEEE Xplore</span>
+                  <span>↗</span>
+                </a>
+                <div class="font-mono text-xs text-champagne">
+                  ★ 2× Faculty Research Award (2024 &amp; 2025)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Education + Certifications -->
+          <div class="lg:col-span-5 flex flex-col gap-6 reveal">
+            <!-- Education -->
+            <div class="luxury-glass tilt-card rounded-3xl p-6 border-bronzeLine/55">
+              <div class="flex items-center justify-between font-mono text-xs mb-2">
+                <span class="text-mutedTeal uppercase tracking-wider" data-i18n="edu_label">HỌC VẤN</span>
+                <span class="text-sandGray">07/2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-warmText" data-i18n="edu_deg">Cử nhân Công nghệ Tài chính (FinTech)</h3>
+              <p class="text-sm text-champagne mt-1" data-i18n="edu_school">Học viện Công nghệ Bưu chính Viễn thông (PTIT)</p>
+              <p class="mt-2.5 text-xs text-sandGray leading-relaxed" data-i18n="edu_award_sub">
+                2 năm liên tiếp đạt Giải thưởng Nghiên cứu Khoa học xuất sắc cấp Khoa tại PTIT (2024 &amp; 2025).
+              </p>
+            </div>
+
+            <!-- Certifications -->
+            <div class="luxury-glass tilt-card rounded-3xl p-6 border-bronzeLine/55">
+              <div class="font-mono text-xs text-amberGold uppercase tracking-wider mb-3.5" data-i18n="cert_label">CHỨNG CHỈ CHUYÊN MÔN</div>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian/70 border border-bronzeLine/40">
+                  <div>
+                    <div class="text-sm font-semibold text-warmText">Python for Finance</div>
+                    <div class="font-mono text-[11px] text-champagne">Udemy</div>
+                  </div>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-mutedTeal/15 text-mutedTeal border border-mutedTeal/35">VERIFIED</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian/70 border border-bronzeLine/40">
+                  <div>
+                    <div class="text-sm font-semibold text-warmText">Investment Fundamentals &amp; Data Analytics</div>
+                    <div class="font-mono text-[11px] text-champagne">365 Data Science</div>
+                  </div>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-mutedTeal/15 text-mutedTeal border border-mutedTeal/35">VERIFIED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: LIÊN HỆ (INTERACTIVE GLASS CONTACT HUB)
+         ========================================================= -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="gold-sheen-wrap">
+          <div class="gold-sheen-inner p-6 sm:p-10">
+            <div class="text-center max-w-xl mx-auto mb-8">
+              <div class="font-mono text-xs uppercase tracking-[0.22em] text-amberGold font-semibold" data-i18n="ct_kicker">05 // LIÊN HỆ</div>
+              <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-warmText" data-i18n="ct_title">
+                Kết nối &amp; Hợp tác Dự án
+              </h2>
+              <p class="mt-2 text-sm text-sandGray" data-i18n="ct_sub">
+                Nhấn vào thẻ Email hoặc Điện thoại để sao chép nhanh chỉ với 1 chạm.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Email -->
+              <button type="button" onclick="copyToClipboard('donghoangnguyen214@gmail.com', 'Email')"
+                class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-obsidian/75 border border-bronzeLine/55 hover:border-champagne hover:bg-bronze/60 transition-all text-left w-full">
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] text-amberGold uppercase">Email</div>
+                  <div class="text-sm font-semibold text-warmText truncate mt-0.5">donghoangnguyen214@gmail.com</div>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-bronze border border-champagne/35 text-champagne group-hover:bg-champagne group-hover:text-obsidian transition-colors shrink-0">COPY</span>
+              </button>
+
+              <!-- Phone -->
+              <button type="button" onclick="copyToClipboard('+84 964 688 083', 'Phone')"
+                class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-obsidian/75 border border-bronzeLine/55 hover:border-mutedTeal hover:bg-bronze/60 transition-all text-left w-full">
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] text-mutedTeal uppercase" data-i18n="ct_phone">Điện thoại</div>
+                  <div class="text-sm font-semibold font-mono text-warmText mt-0.5">+84 964 688 083</div>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-mutedTeal/15 border border-mutedTeal/40 text-mutedTeal group-hover:bg-mutedTeal group-hover:text-obsidian transition-colors shrink-0">COPY</span>
+              </button>
+
+              <!-- GitHub -->
+              <a href="https://github.com/NguyenDong143" target="_blank" rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-obsidian/75 border border-bronzeLine/55 hover:border-champagne hover:bg-bronze/60 transition-all text-left">
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] text-champagne uppercase">GitHub</div>
+                  <div class="text-sm font-semibold text-warmText truncate mt-0.5">github.com/NguyenDong143</div>
+                </div>
+                <span class="font-mono text-xs text-champagne group-hover:translate-x-0.5 transition-transform">↗</span>
+              </a>
+
+              <!-- Location -->
+              <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-obsidian/75 border border-bronzeLine/55 text-left">
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] text-amberGold uppercase" data-i18n="ct_loc">Địa điểm</div>
+                  <div class="text-sm font-semibold text-warmText mt-0.5" data-i18n="ct_city">Hà Nội, Việt Nam</div>
+                </div>
+                <span class="font-mono text-xs text-sandGray">GMT+7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-layer border-t border-bronzeLine/40 py-7 bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sandGray font-mono">
+      <div>&copy; 2026 <span class="text-champagne font-semibold">NGUYỄN HOÀNG ĐỒNG</span> • DATA ENGINEER &amp; AI</div>
+      <div class="text-mutedTeal/90">DARK LUXURY 3D PORTFOLIO</div>
+    </div>
+  </footer>
+
+  <!-- Warm Luxury Toast Notification -->
+  <div id="warm-toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-4 py-3 rounded-2xl bg-charcoal/95 border border-champagne/60 shadow-[0_10px_28px_rgba(0,0,0,0.55)] flex items-center gap-2.5 font-mono text-xs sm:text-sm text-champagne">
+      <span class="w-2.5 h-2.5 rounded-full bg-mutedTeal"></span>
+      <span id="toast-msg">Đã sao chép!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: THREE.JS 3D GOLDEN SCENE, SPARKLES, 3D TILT,
+       LIVE FEAR & GREED GAUGE, MSAD WAVEFORM, I18N & INTERACTIONS
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. BILINGUAL DICTIONARY (VI / EN)
+    // ---------------------------------------------------------
+    const i18n = {
+      vi: {
+        nav_home: "Tổng quan",
+        nav_exp: "Kinh nghiệm",
+        nav_projects: "Dự án AI",
+        nav_skills: "Kỹ năng",
+        nav_awards: "Thành tích",
+        nav_contact: "Liên hệ",
+        fx_full: "Hiệu ứng: Đầy đủ",
+        fx_lite: "Hiệu ứng: Nhẹ",
+        hero_badge: "SẴN SÀNG KẾT NỐI • DATA ENGINEER & AI RESEARCHER",
+        hero_summary: "Sinh viên tốt nghiệp Công nghệ Tài chính (FinTech) tại PTIT (07/2026) và Kỹ sư Dữ liệu chuyên về nền tảng dữ liệu ngân hàng, tự động hóa ETL/ELT, đối soát tài chính, kiến trúc Medallion & Lakehouse, kết hợp nghiên cứu AI/NLP giám sát thị trường chứng khoán.",
+        cta_projects: "Khám phá Dự án AI",
+        cta_contact: "Liên hệ ngay",
+        m1_label: "Hợp đồng",
+        m2_label: "Khớp đối soát",
+        m3_label: "FPR (MSAD)",
+        m4_label: "Tác giả chính",
+
+        exp_kicker: "01 // KINH NGHIỆM LÀM VIỆC",
+        exp_title: "Kiến trúc Dữ liệu Ngân hàng & Tự động hóa",
+        abbank_badge: "VỊ TRÍ HIỆN TẠI • 2026 – NAY",
+        ab_t0: "01. Enterprise Lakehouse",
+        ab_t1: "02. Đối soát 3 bên (Tripartite)",
+        ab_t2: "03. Financial DWH (ABBA)",
+        arch_label: "Sơ đồ Luồng Kiến trúc Lakehouse",
+        ab0_n1: "Hợp đồng & sao kê ngân hàng",
+        ab0_n2: "Lưu trữ S3 chuẩn hóa Parquet",
+        ab0_n3: "Đối soát 2 chiều • Actual/365 • 5% PIT",
+        ab0_n4: "Báo cáo 10-sheet • 6 Docker • 24 Pytest",
+        ab0_b1: "Thiết kế kiến trúc <strong class='text-warmText'>Bronze–Silver–Gold Lakehouse</strong> với <strong class='text-warmText'>Apache Iceberg REST Catalog</strong>, <strong class='text-warmText'>MinIO S3/Parquet</strong> và <strong class='text-warmText'>Trino 476</strong>; xây dựng đối soát 2 chiều giữa hợp đồng Core Banking và sao kê SPV, tính lãi dự thu <strong class='text-warmText'>Actual/365</strong> và thuế TNCN <strong class='text-warmText'>5% PIT</strong>.",
+        ab0_b2: "Phát triển Gold Marts phục vụ phân tích thanh khoản ALM & chi nhánh, lớp phục vụ <strong class='text-warmText'>FastAPI</strong>, tự động tạo báo cáo kiểm toán <strong class='text-warmText'>10 sheet</strong> và triển khai trọn bộ trên <strong class='text-warmText'>6 Docker Compose services</strong> kèm <strong class='text-warmText'>24 Pytest cases</strong>.",
+
+        tri_label: "Pipeline Đối soát 3 bên (Tripartite ETL)",
+        ab1_n1: "CCTG + Sao kê + Hóa đơn ĐT",
+        ab1_n1s: "Dữ liệu tài chính đa nguồn",
+        ab1_n2s: "Xử lý làm tròn 264+ HĐ & gộp chứng chỉ",
+        ab1_n3: "5-Sheet Audit Workbooks",
+        ab1_n3s: "+4.700 hóa đơn & +4.000 mã FT",
+        ab1_b1: "Xây dựng Python ETL đối soát hơn <strong class='text-warmText'>155.000 bản ghi</strong> giữa hợp đồng CCTG, sao kê ngân hàng và hóa đơn điện tử với khung khớp <strong class='text-warmText'>T+0–T+4</strong>, đạt tỷ lệ khớp chuẩn <strong class='text-mutedTeal'>97.6%</strong>.",
+        ab1_b2: "Loại bỏ hoàn toàn sai lệch làm tròn trên <strong class='text-warmText'>264+ hợp đồng</strong>, làm giàu <strong class='text-warmText'>4.700+ số hóa đơn</strong> và <strong class='text-warmText'>4.000+ mã tham chiếu FT</strong>; xuất trọn bộ workbook kiểm toán <strong class='text-warmText'>5 sheet</strong> dưới <strong class='text-warmText'>32 giây</strong>.",
+
+        dwh_label: "Financial Data Warehouse (ABBA Asset Management)",
+        ab2_n1: "400K+ Hợp đồng CCTG",
+        ab2_n2s: "Khóa kỳ kế toán & Audit Logging",
+        ab2_n3s: "Truy vấn <100ms • PoC MinIO/Delta",
+        ab2_b1: "Vận hành Medallion pipeline cho <strong class='text-warmText'>400K+ hợp đồng CCTG</strong> trị giá <strong class='text-champagne'>&gt;40 nghìn tỷ VND</strong>; thiết kế mô hình chiều Kimball với bảng Gold Fact vượt <strong class='text-warmText'>3.5 triệu dòng</strong>.",
+        ab2_b2: "Tối ưu SQL Server stored procedures & indexes giảm độ trễ xuống <strong class='text-mutedTeal'>&lt;100ms</strong> và rút ngắn <strong class='text-mutedTeal'>&gt;50% thời gian chạy</strong>; triển khai khóa kỳ kế toán, audit log và PoC hiện đại hóa lên <strong class='text-warmText'>MinIO/Delta Lake</strong>.",
+
+        kts_date: "08/2025 – Nay",
+        kts_desc: "Đóng góp Báo cáo Kinh tế số Việt Nam, xây dựng hệ thống đo lường chuyển đổi số & tác động lên GDP/GRDP; thực nghiệm Financial NLP, dự báo chuỗi thời gian và giám sát thị trường bằng AI.",
+        afg_desc: "Tự động hóa ETL kết nối 8+ nguồn qua API, webhook & Lark Base; tiết kiệm >20 giờ/tuần, tăng ~30% độ chính xác báo cáo trên 3 đơn vị kinh doanh và gỡ 5 điểm nghẽn luồng dữ liệu.",
+        afg_p1: "-70% nhập liệu",
+        afg_p2: "15% → <2% lỗi",
+        afg_p3: "6h → <1h báo cáo",
+        t3_desc: "Xử lý hơn 800.000 bản ghi viễn thông cho mô hình chấm điểm tín dụng; áp dụng Greedy Binning, Weight of Evidence (WoE) và Information Value (IV) theo chuẩn quản trị rủi ro tài chính.",
+        t3_p1: "-40% số biến",
+        t3_p2: ">95% tín hiệu",
+        t3_p3: "+8 điểm Gini",
+
+        proj_kicker: "02 // DỰ ÁN AI & DỮ LIỆU NỔI BẬT",
+        proj_title: "Hệ thống AI Tài chính & Giám sát Thị trường",
+        vn_date: "02/2026 – Nay",
+        vn_sub: "Hệ thống Đo lường Tâm lý & Dự báo Thị trường",
+        vn_desc: "Kết hợp phân tích cảm xúc tin tức tài chính tiếng Việt (<strong class='text-warmText'>PhoBERT</strong> + từ điển chuyên ngành), động lượng kỹ thuật & dòng tiền khối ngoại qua mô hình <strong class='text-warmText'>Gaussian HMM</strong> thích ứng, đạt độ chính xác định hướng 5 ngày <strong class='text-mutedTeal'>56.73%</strong>.",
+        msad_sub: "Hệ thống Cảnh báo Sớm Thao túng Chứng khoán Không giám sát",
+        fpr_title: "Tỷ lệ Báo động giả (FPR)",
+        fpr_hint: "Thấp hơn = Tốt hơn",
+        msad_extra: "Purge gap 59 ngày • Anti-Collapse Health Gate • CI Pytest",
+
+        sk_kicker: "03 // MA TRẬN KỸ NĂNG",
+        sk_title: "Hệ sinh thái Công nghệ Dữ liệu & AI",
+        f_all: "Tất cả",
+
+        aw_kicker: "04 // HỌC VẤN, NGHIÊN CỨU & THÀNH TÍCH",
+        aw_title: "Công bố Quốc tế IEEE & Nền tảng FinTech",
+        ieee_title: "Nghiên cứu Phát hiện Thao túng Chứng khoán bằng LLM & Chuỗi thời gian",
+        ieee_desc: "Bài báo khoa học được phản biện và xuất bản tại hội nghị quốc tế IEEE DEFI 2025, ứng dụng <strong class='text-warmText'>PhoBERT</strong>, <strong class='text-warmText'>LSTM</strong> và kiểm định nhân quả <strong class='text-warmText'>Granger</strong> trong phân tích dữ liệu tài chính và phát hiện dấu hiệu thao túng cổ phiếu.",
+        ieee_btn: "Đọc bài báo trên IEEE Xplore",
+        edu_label: "HỌC VẤN",
+        edu_deg: "Cử nhân Công nghệ Tài chính (FinTech)",
+        edu_school: "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
+        edu_award_sub: "2 năm liên tiếp đạt Giải thưởng Nghiên cứu Khoa học xuất sắc cấp Khoa tại PTIT (2024 & 2025).",
+        cert_label: "CHỨNG CHỈ CHUYÊN MÔN",
+
+        ct_kicker: "05 // LIÊN HỆ",
+        ct_title: "Kết nối & Hợp tác Dự án",
+        ct_sub: "Nhấn vào thẻ Email hoặc Điện thoại để sao chép nhanh chỉ với 1 chạm.",
+        ct_phone: "Điện thoại",
+        ct_loc: "Địa điểm",
+        ct_city: "Hà Nội, Việt Nam",
+        copied: "Đã sao chép"
+      },
+      en: {
+        nav_home: "Overview",
+        nav_exp: "Experience",
+        nav_projects: "AI Projects",
+        nav_skills: "Skills",
+        nav_awards: "Achievements",
+        nav_contact: "Contact",
+        fx_full: "FX: Full",
+        fx_lite: "FX: Lite",
+        hero_badge: "OPEN TO COLLABORATE • DATA ENGINEER & AI RESEARCHER",
+        hero_summary: "Financial Technology (FinTech) graduate from PTIT (Jul 2026) and Data Engineer specializing in banking data platforms, ETL/ELT automation, financial reconciliation, Medallion & Lakehouse architectures, alongside AI/NLP market surveillance research.",
+        cta_projects: "Explore AI Projects",
+        cta_contact: "Contact Me",
+        m1_label: "CCTG Contracts",
+        m2_label: "Match Rate",
+        m3_label: "FPR (MSAD)",
+        m4_label: "First Author",
+
+        exp_kicker: "01 // WORK EXPERIENCE",
+        exp_title: "Banking Data Architecture & Automation",
+        abbank_badge: "CURRENT ROLE • 2026 – PRESENT",
+        ab_t0: "01. Enterprise Lakehouse",
+        ab_t1: "02. Tripartite Reconciliation",
+        ab_t2: "03. Financial DWH (ABBA)",
+        arch_label: "Lakehouse Architecture Flow",
+        ab0_n1: "Contracts & bank statements",
+        ab0_n2: "Standardized S3 Parquet storage",
+        ab0_n3: "2-way matching • Actual/365 • 5% PIT",
+        ab0_n4: "10-sheet audit • 6 Docker • 24 Pytest",
+        ab0_b1: "Designed a <strong class='text-warmText'>Bronze–Silver–Gold Lakehouse</strong> using <strong class='text-warmText'>Apache Iceberg REST Catalog</strong>, <strong class='text-warmText'>MinIO S3/Parquet</strong>, and <strong class='text-warmText'>Trino 476</strong>; built two-way reconciliation between Core Banking contracts and SPV statements with <strong class='text-warmText'>Actual/365</strong> accrual and <strong class='text-warmText'>5% PIT</strong>.",
+        ab0_b2: "Built Gold marts for ALM liquidity and branch analytics, <strong class='text-warmText'>FastAPI</strong> serving layer, automated <strong class='text-warmText'>10-sheet audit reports</strong>, and a <strong class='text-warmText'>6-service Docker Compose</strong> deployment verified by <strong class='text-warmText'>24 Pytest cases</strong>.",
+
+        tri_label: "Tripartite Reconciliation Pipeline",
+        ab1_n1: "CCTG + Statements + E-Invoices",
+        ab1_n1s: "Multi-source financial records",
+        ab1_n2s: "Zero rounding deltas on 264+ contracts",
+        ab1_n3: "5-Sheet Audit Workbooks",
+        ab1_n3s: "+4,700 invoices & +4,000 FT refs",
+        ab1_b1: "Engineered Python ETL reconciling <strong class='text-warmText'>155K+ records</strong> across CCTG contracts, bank statements, and e-invoices using <strong class='text-warmText'>T+0–T+4</strong> windows, achieving a <strong class='text-mutedTeal'>97.6% golden match rate</strong>.",
+        ab1_b2: "Eliminated rounding deltas across <strong class='text-warmText'>264+ contracts</strong>, enriched <strong class='text-warmText'>4,700+ invoice numbers</strong> and <strong class='text-warmText'>4,000+ FT references</strong>, and generated <strong class='text-warmText'>5-sheet audit workbooks</strong> in under <strong class='text-warmText'>32 seconds</strong>.",
+
+        dwh_label: "Financial Data Warehouse (ABBA Asset Management)",
+        ab2_n1: "400K+ CCTG Contracts",
+        ab2_n2s: "Period locks & Audit Logging",
+        ab2_n3s: "<100ms queries • MinIO/Delta PoC",
+        ab2_b1: "Built Medallion pipelines for <strong class='text-warmText'>400K+ CCTG contracts</strong> valued at <strong class='text-champagne'>VND 40T+</strong>; designed Kimball dimensional models with Gold fact tables exceeding <strong class='text-warmText'>3.5M rows</strong>.",
+        ab2_b2: "Tuned SQL Server stored procedures & indexes cutting latency to <strong class='text-mutedTeal'>&lt;100ms</strong> and runtime by <strong class='text-mutedTeal'>&gt;50%</strong>; implemented accounting-period locks, audit logging, and a <strong class='text-warmText'>MinIO/Delta Lake</strong> modernization PoC.",
+
+        kts_date: "Aug 2025 – Present",
+        kts_desc: "Digital economy & transformation research supporting the Vietnam Digital Economy Annual Report, GDP/GRDP impact measurement tools, financial NLP, time-series forecasting, and AI market surveillance.",
+        afg_desc: "Automated ETL workflows connecting 8+ sources via APIs, webhooks & Lark Base; saved >20 staff-hours/week, boosted accuracy by ~30% across 3 BUs, and resolved 5 critical data-flow bottlenecks.",
+        afg_p1: "-70% manual entry",
+        afg_p2: "15% → <2% failure",
+        afg_p3: "6h → <1h reports",
+        t3_desc: "Processed >800,000 telecom records for credit scorecard modeling using Greedy Binning, Weight of Evidence (WoE), and Information Value (IV) aligned with financial-risk standards.",
+        t3_p1: "-40% features",
+        t3_p2: ">95% signal kept",
+        t3_p3: "+8 pts Gini",
+
+        proj_kicker: "02 // FEATURED AI & DATA PROJECTS",
+        proj_title: "Financial AI & Market Surveillance Systems",
+        vn_date: "Feb 2026 – Present",
+        vn_sub: "Market Sentiment Quantification & Forecasting System",
+        vn_desc: "Integrates Vietnamese financial news sentiment (<strong class='text-warmText'>PhoBERT</strong> + domain lexicons), technical momentum, and foreign flows via an adaptive <strong class='text-warmText'>Gaussian HMM</strong> regime-switching model achieving <strong class='text-mutedTeal'>56.73%</strong> 5-day directional accuracy.",
+        msad_sub: "Unsupervised Early-Warning System for Stock Manipulation",
+        fpr_title: "False Positive Rate (FPR)",
+        fpr_hint: "Lower = Better",
+        msad_extra: "59-day purge gap • Anti-Collapse Health Gate • Pytest CI",
+
+        sk_kicker: "03 // SKILLS MATRIX",
+        sk_title: "Data Engineering & Applied AI Ecosystem",
+        f_all: "All",
+
+        aw_kicker: "04 // EDUCATION, RESEARCH & ACHIEVEMENTS",
+        aw_title: "International IEEE Publication & FinTech Foundation",
+        ieee_title: "LLM-Driven Financial Analysis & Stock Manipulation Detection",
+        ieee_desc: "Peer-reviewed research published at IEEE DEFI 2025 focusing on stock market manipulation detection using <strong class='text-warmText'>PhoBERT</strong>, <strong class='text-warmText'>LSTM</strong>, and <strong class='text-warmText'>Granger causality</strong> testing.",
+        ieee_btn: "Read Paper on IEEE Xplore",
+        edu_label: "EDUCATION",
+        edu_deg: "Bachelor of Financial Technology (FinTech)",
+        edu_school: "Posts and Telecommunications Institute of Technology (PTIT)",
+        edu_award_sub: "2× consecutive PTIT Faculty Research Award (2024 & 2025) for excellence in data analytics research.",
+        cert_label: "CERTIFICATIONS",
+
+        ct_kicker: "05 // CONTACT",
+        ct_title: "Connect & Collaborate",
+        ct_sub: "Click the Email or Phone card below to copy instantly with one tap.",
+        ct_phone: "Phone",
+        ct_loc: "Location",
+        ct_city: "Hanoi, Vietnam",
+        copied: "Copied"
+      }
+    };
+
+    let currentLang = 'vi';
+    let fxFull = true;
+
+    function updateFXButtonLabel() {
+      const btn = document.getElementById('fx-toggle-btn');
+      btn.textContent = fxFull ? i18n[currentLang].fx_full : i18n[currentLang].fx_lite;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const viBtn = document.getElementById('lang-vi');
+      const enBtn = document.getElementById('lang-en');
+
+      if (lang === 'vi') {
+        viBtn.className = 'px-2.5 py-1 rounded-lg font-bold transition-all bg-champagne text-obsidian';
+        enBtn.className = 'px-2.5 py-1 rounded-lg font-bold transition-all text-sandGray hover:text-warmText';
+      } else {
+        enBtn.className = 'px-2.5 py-1 rounded-lg font-bold transition-all bg-champagne text-obsidian';
+        viBtn.className = 'px-2.5 py-1 rounded-lg font-bold transition-all text-sandGray hover:text-warmText';
+      }
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      updateFXButtonLabel();
+    }
+
+    function toggleFX() {
+      fxFull = !fxFull;
+      document.body.classList.toggle('fx-lite', !fxFull);
+      updateFXButtonLabel();
+    }
+
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobile-menu');
+      const hidden = m.classList.contains('hidden');
+      m.classList.toggle('hidden', !hidden);
+      document.getElementById('icon-open').classList.toggle('hidden', hidden);
+      document.getElementById('icon-close').classList.toggle('hidden', !hidden);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('icon-open').classList.remove('hidden');
+      document.getElementById('icon-close').classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 2. ABBANK TABS & SKILL MATRIX FILTERS
+    // ---------------------------------------------------------
+    function selectAbbankTab(idx) {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`ab-tab-${i}`).classList.toggle('active', i === idx);
+        document.getElementById(`ab-panel-${i}`).classList.toggle('hidden', i !== idx);
+      }
+    }
+
+    function filterSkills(cat) {
+      document.querySelectorAll('#skill-filters button').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === cat);
+      });
+      document.querySelectorAll('.skill-card').forEach((card) => {
+        const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 3. CLIPBOARD COPY + WARM TOAST (execCommand)
+    // ---------------------------------------------------------
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById('warm-toast');
+      document.getElementById('toast-msg').textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyToClipboard(value, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${i18n[currentLang].copied} ${label}: ${value}`);
+      } catch (e) {
+        showToast(value);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. TYPING ROLE EFFECT
+    // ---------------------------------------------------------
+    function initTypingEffect() {
+      const phrases = [
+        "Data Engineer • ABBANK",
+        "ETL & Financial Lakehouse Architect",
+        "AI & NLP Financial Researcher (IEEE 2025)"
+      ];
+      const el = document.getElementById('typing-text');
+      let pIdx = 0, cIdx = 0, deleting = false;
+
+      function tick() {
+        const current = phrases[pIdx];
+        if (!deleting) {
+          cIdx++;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 1900);
+            return;
+          }
+          setTimeout(tick, 58);
+        } else {
+          cIdx--;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tick, 380);
+            return;
+          }
+          setTimeout(tick, 32);
+        }
+      }
+      tick();
+    }
+
+    // ---------------------------------------------------------
+    // 5. SMOOTH 3D TILT CARDS + WARM SATIN SPOTLIGHT
+    // ---------------------------------------------------------
+    function init3DTilt() {
+      const glow = document.getElementById('cursor-glow');
+      window.addEventListener('mousemove', (e) => {
+        if (!fxFull) return;
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      });
+
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          if (!fxFull || window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -7;
+          const ry = ((x / rect.width) - 0.5) * 7;
+          card.style.setProperty('--mx', (x / rect.width) * 100 + '%');
+          card.style.setProperty('--my', (y / rect.height) * 100 + '%');
+          card.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 6. SOFT GOLDEN & MUTED TEAL SHIMMER CURSOR SPARKLES
+    // ---------------------------------------------------------
+    function initSparkleTrail() {
+      const canvas = document.getElementById('sparkle-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      const sparks = [];
+      const colors = ['#F4D9A0', '#C8792C', '#4FB3A5', '#F5EFE6'];
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!fxFull) return;
+        if (Math.random() > 0.55) {
+          sparks.push({
+            x: e.clientX + (Math.random() - 0.5) * 12,
+            y: e.clientY + (Math.random() - 0.5) * 12,
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: (Math.random() - 0.5) * 1.1 - 0.35,
+            size: Math.random() * 2.2 + 1.0,
+            alpha: 0.85,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+          if (sparks.length > 55) sparks.shift();
+        }
+      });
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        if (fxFull) {
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.alpha -= 0.022;
+            if (s.alpha <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = s.alpha;
+            ctx.fillStyle = s.color;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // ---------------------------------------------------------
+    // 7. THREE.JS WARM GOLDEN 3D SCENE (WITH 2D CANVAS FALLBACK)
+    // ---------------------------------------------------------
+    function init3DBackground() {
+      const canvas = document.getElementById('bg-3d-canvas');
+      try {
+        if (typeof THREE === 'undefined') throw new Error('Three.js unavailable');
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x11100E, 0.034);
+
+        const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 2.2, 11.2);
+
+        // Gently Rotating 3D Golden Wireframe Data Sphere (Icosahedron)
+        const icoGeo = new THREE.IcosahedronGeometry(3.1, 1);
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0xF4D9A0,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.22
+        });
+        const outerSphere = new THREE.Mesh(icoGeo, wireMat);
+        outerSphere.position.set(3.2, 1.0, -2.2);
+        scene.add(outerSphere);
+
+        // Inner Muted-Teal Core Polyhedron
+        const innerGeo = new THREE.OctahedronGeometry(1.65, 0);
+        const innerMat = new THREE.MeshBasicMaterial({
+          color: 0x4FB3A5,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.26
+        });
+        const innerCore = new THREE.Mesh(innerGeo, innerMat);
+        outerSphere.add(innerCore);
+
+        // Subtle Warm Amber-Gold Floor Grid
+        const warmGrid = new THREE.GridHelper(90, 46, 0xC8792C, 0x3A2E22);
+        warmGrid.position.y = -4.2;
+        warmGrid.material.transparent = true;
+        warmGrid.material.opacity = 0.28;
+        scene.add(warmGrid);
+
+        // Softly Twinkling Champagne-Gold & Muted-Teal Star Particles
+        const count = 780;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        const palette = [
+          new THREE.Color(0xF4D9A0),
+          new THREE.Color(0xC8792C),
+          new THREE.Color(0x4FB3A5),
+          new THREE.Color(0xB8AFA3)
+        ];
+        for (let i = 0; i < count; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 54;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 30 + 2;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 48 - 5;
+          const c = palette[i % palette.length];
+          colors[i * 3] = c.r;
+          colors[i * 3 + 1] = c.g;
+          colors[i * 3 + 2] = c.b;
+        }
+        const partGeo = new THREE.BufferGeometry();
+        partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        partGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const partMat = new THREE.PointsMaterial({
+          size: 0.13,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.78
+        });
+        const stars = new THREE.Points(partGeo, partMat);
+        scene.add(stars);
+
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+          const t = clock.getElapsedTime();
+          const speed = fxFull ? 1 : 0.25;
+
+          outerSphere.rotation.y += 0.0032 * speed;
+          outerSphere.rotation.x += 0.0015 * speed;
+          innerCore.rotation.y -= 0.0065 * speed;
+          stars.rotation.y = t * 0.02 * speed;
+
+          // Subtle twinkling opacity pulse
+          partMat.opacity = 0.65 + Math.sin(t * 1.8) * 0.16;
+
+          const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+          camera.position.x += (mouseX * 1.25 - camera.position.x) * 0.035;
+          camera.position.y += (2.2 - mouseY * 0.75 - scrollRatio * 2.0 - camera.position.y) * 0.035;
+          camera.lookAt(0, -0.5, -4);
+
+          warmGrid.position.z = (t * 1.6 * speed) % 1.95;
+
+          renderer.render(scene, camera);
+        }
+        animate3D();
+      } catch (err) {
+        // Graceful 2D Canvas Warm Starfield Fallback
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        const pts = Array.from({ length: 85 }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6,
+          vy: Math.random() * 0.28 + 0.08,
+          col: i % 3 === 0 ? '#4FB3A5' : '#F4D9A0'
+        }));
+        function drawFallback() {
+          ctx.clearRect(0, 0, w, h);
+          pts.forEach((p) => {
+            p.y -= p.vy;
+            if (p.y < 0) p.y = h;
+            ctx.fillStyle = p.col;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(drawFallback);
+        }
+        drawFallback();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. LIVE ANIMATED VN-FGI FEAR & GREED HUD GAUGE
+    // ---------------------------------------------------------
+    function initFGIGauge() {
+      const arc = document.getElementById('fgi-arc');
+      const needle = document.getElementById('fgi-needle');
+      const scoreEl = document.getElementById('fgi-score');
+      const regimeEl = document.getElementById('fgi-regime');
+      const states = [
+        { val: 68, label: 'GREED' },
+        { val: 56, label: 'NEUTRAL+' },
+        { val: 75, label: 'OPTIMISM' },
+        { val: 43, label: 'CAUTION' }
+      ];
+      let idx = 0;
+
+      function updateGauge() {
+        const st = states[idx];
+        const total = 188.5;
+        const offset = total * (1 - st.val / 100);
+        const deg = -90 + (st.val / 100) * 180;
+        arc.style.strokeDashoffset = offset.toFixed(1);
+        needle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+        scoreEl.textContent = st.val;
+        regimeEl.textContent = st.label;
+        idx = (idx + 1) % states.length;
+      }
+      updateGauge();
+      setInterval(updateGauge, 3500);
+    }
+
+    // ---------------------------------------------------------
+    // 9. REAL-TIME ANIMATED MSAD ANOMALY WAVEFORM (WARM GOLD + AMBER SPIKE)
+    // ---------------------------------------------------------
+    function initMSADWaveform() {
+      const canvas = document.getElementById('msad-wave-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+
+      function resizeWave() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(260, rect.width);
+        canvas.height = Math.max(84, rect.height);
+      }
+      resizeWave();
+      window.addEventListener('resize', resizeWave);
+
+      function drawWave() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle warm bronze grid lines
+        ctx.strokeStyle = 'rgba(244, 217, 160, 0.08)';
+        ctx.lineWidth = 1;
+        for (let y = 16; y < h; y += 22) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Waveform signal line
+        ctx.beginPath();
+        const anomalyX = w * 0.68;
+        let anomalyY = h * 0.22;
+
+        for (let x = 0; x < w; x += 3) {
+          const norm = x / w;
+          const spike = Math.exp(-Math.pow((norm - 0.68) * 14, 2)) * (h * 0.42);
+          const y = h * 0.65
+            + Math.sin(norm * 14 + phase) * 7.5
+            + Math.cos(norm * 28 - phase * 1.3) * 3.8
+            - spike;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          if (Math.abs(x - anomalyX) < 3) anomalyY = y;
+        }
+
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#4FB3A5');
+        grad.addColorStop(0.58, '#F4D9A0');
+        grad.addColorStop(0.7, '#C8792C');
+        grad.addColorStop(1, '#F4D9A0');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.3;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'rgba(244, 217, 160, 0.45)';
+        ctx.stroke();
+
+        // Subtle Pulsing Warm Amber Anomaly Spike Marker
+        const pulse = 5 + Math.sin(phase * 2.6) * 2.2;
+        ctx.beginPath();
+        ctx.arc(anomalyX, anomalyY, pulse, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(200, 121, 44, 0.32)';
+        ctx.shadowColor = '#C8792C';
+        ctx.shadowBlur = 12;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(anomalyX, anomalyY, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#F4D9A0';
+        ctx.fill();
+
+        phase += fxFull ? 0.04 : 0.014;
+        requestAnimationFrame(drawWave);
+      }
+      drawWave();
+    }
+
+    // ---------------------------------------------------------
+    // 10. SCROLL REVEAL & FPR BAR ANIMATION
+    // ---------------------------------------------------------
+    function initObservers() {
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
+
+      const fprBox = document.getElementById('msad-fpr-box');
+      if (fprBox) {
+        const barObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              fprBox.querySelectorAll('.chart-bar-fill').forEach((bar) => {
+                bar.style.width = bar.getAttribute('data-width');
+              });
+              barObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        barObs.observe(fprBox);
+      }
+    }
+
+    window.onload = function () {
+      setLanguage('vi');
+      initTypingEffect();
+      init3DTilt();
+      initSparkleTrail();
+      init3DBackground();
+      initFGIGauge();
+      initMSADWaveform();
+      initObservers();
+    };
+  </script>
+</body>
+</html>
